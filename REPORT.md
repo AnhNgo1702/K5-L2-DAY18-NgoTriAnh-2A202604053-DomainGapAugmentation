@@ -36,7 +36,7 @@ Trong [synth_only_misses.jpg](results/synth_only_misses.jpg), ảnh r028.jpg có
 
 ## 3. Quá trình thử nghiệm
 
-Bốn lượt giữ iterations 400, imgsz 480, freeze 10 và seed 0. Synthetic được chọn bằng cơ chế cố định theo seed của lab; không dùng danh sách loại thủ công, không lọc night, rain, fog hoặc số vật thể. Phần lựa chọn dữ liệu chủ yếu khảo sát số lượng synthetic. Không sửa scripts/augment.py, không tạo bản sao offline.
+Năm lượt thử giữ iterations 400, imgsz 480, freeze 10 và seed 0. Các lượt thu1–thu4 lấy synthetic cố định theo seed, chưa dùng danh sách loại thủ công. Riêng thu5 áp dụng 19 ID đã lọc thủ công qua synth.exclude và [synth_exclude.txt](experiments/synth_exclude.txt), còn 429 ảnh để chọn. Giữ số lượng 100 synthetic và 30 ảnh thật như thu2; có 3 ảnh synthetic được thay thế, không ảnh nào thuộc danh sách loại còn trong thu5. Không lọc night, rain, fog hoặc số vật thể. Không sửa scripts/augment.py, không tạo bản sao offline.
 
 | Lượt | Giả thuyết và thay đổi | AP50 thật | Quyết định tiếp theo |
 |---|---|---:|---|
@@ -44,12 +44,15 @@ Bốn lượt giữ iterations 400, imgsz 480, freeze 10 và seed 0. Synthetic �
 | thu2 | Giảm synthetic từ 200 xuống 100, giữ các mục khác. | 64.1 | Tăng 0.6 điểm so với thu1; dùng làm mốc thử lật ngang. |
 | thu3 | Giữ 30 thật + 100 synthetic, thêm fliplr 0.5 để đo augmentation đơn giản. | 63.1 | Giảm 1.0 điểm; chưa thấy lợi ích AP50, tiếp tục thử thêm Mosaic để đo tác động bổ sung. |
 | thu4 | Giữ cấu hình thu3, thêm mosaic 0.5 để thử ghép ảnh nâng cao. | 62.8 | Giảm 0.3 điểm so với thu3; không chọn cấu hình kết hợp, giữ thu2. |
+| thu5 | Từ thu2, chỉ thêm danh sách loại thủ công để kiểm tra lợi ích của lọc ảnh, giữ 100 synthetic và các tham số train. | 61.8 | Giảm 2.3 điểm so với thu2; giữ thu2 làm cấu hình cuối. |
 
 Từ thu1 sang thu2, AP50 car giữ ở 68.9, person tăng từ 58.0 lên 59.2. Recall tăng từ 52.6 lên 54.7 nhưng precision giảm từ 85.7 xuống 83.3. Giảm lượng synthetic đem lại mức tăng AP50 nhỏ trong lượt chạy này, chưa đủ chứng minh 100 ảnh luôn tốt hơn 200 ảnh.
 
 Trong [thu3_batch.jpg](results/thu3_batch.jpg), ảnh train-s-01-0056.jpg có chữ CARLA bị đảo chiều, minh họa phép lật ngang; box person vẫn bám vùng người đứng trước xe buýt. Xe buýt không có box phù hợp với quy tắc lớp. Ở ô ảnh thật r046.jpg, xe vẫn nhận ra được và box nằm trên xe. Tuy nhiên AP50 thu3 giảm ở cả car và person; recall tăng nhẹ lên 55.5, precision giảm còn 80.9.
 
 Trong [thu4_batch.jpg](results/thu4_batch.jpg), các mảnh cảnh thật và synthetic được ghép cùng nhau; một số đối tượng bị cắt ở mép mảnh ghép. Người và xe trong nhiều ô vẫn nhận ra được, nhưng box sát đường ghép cần chú ý vì phần nhìn thấy và ngữ cảnh bị thay đổi. Đây là kiểm tra ảnh batch, không phải xác nhận toàn bộ ảnh train hoàn hảo. So với thu3, AP50 car tăng từ 67.8 lên 69.9 nhưng person giảm từ 58.5 xuống 55.6. Kết quả không ủng hộ chọn Mosaic theo AP50 trung bình hai lớp. Cột Aug bằng 0 vì không tạo ảnh offline; lật ngang và Mosaic chạy trực tiếp lúc train.
+
+Trong thu5, AP50 car giảm từ 68.9 xuống 65.5, person giảm từ 59.2 xuống 58.0 so với thu2. Recall giảm từ 54.7 xuống 54.0 và precision từ 83.3 xuống 80.4. Danh sách loại đã được áp dụng, nhưng thay ba ảnh chưa giúp tăng chất lượng trong lượt này; chưa thể suy ra lọc thủ công luôn gây hại từ một seed. Trong [thu5_batch.jpg](results/thu5_batch.jpg), người trước xe buýt và xe ở các ô ảnh thật vẫn nhận ra được, box bám vùng vật thể. Ảnh val-s-02-0003.jpg vẫn có sương và người ở xa, cho thấy lọc thủ công không loại toàn bộ cảnh khó. Danh sách ID không lưu lý do loại từng ảnh nên chưa đủ để đánh giá hiệu quả riêng của từng tiêu chí lọc.
 
 ## 4. Kết quả và kết luận
 
@@ -63,6 +66,7 @@ Bảng từ python scripts/lab.py compare:
 | thu1 | 30+200+0 | 400 | 480 | 10 | 63.5 | 68.9 | 58.0 | 52.6 | 85.7 | 99.8 |
 | thu3 | 30+100+0 | 400 | 480 | 10 | 63.1 | 67.8 | 58.5 | 55.5 | 80.9 | 99.8 |
 | thu4 | 30+100+0 | 400 | 480 | 10 | 62.8 | 69.9 | 55.6 | 56.9 | 79.6 | 99.8 |
+| thu5 | 30+100+0 | 400 | 480 | 10 | 61.8 | 65.5 | 58.0 | 54.0 | 80.4 | 100.0 |
 
 Cấu hình đã chọn: thu2 trong [experiments/thu2.json](experiments/thu2.json), dùng 30 ảnh thật + 100 synthetic, không augmentation, seed 0. AP50 thật đạt 64.1, tăng 64.1 − 50.6 = 13.5 điểm so với real_only. Car tăng 5.5 điểm, person tăng 21.3 điểm; precision tăng 11.0 điểm, recall tăng 1.4 điểm. Lợi ích lớn nhất theo AP50 nằm ở lớp person.
 
