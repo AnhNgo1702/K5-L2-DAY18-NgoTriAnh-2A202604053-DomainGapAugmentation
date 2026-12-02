@@ -1,5 +1,5 @@
 {
-  "note": "Them 200 anh synthetic vao 30 anh that de kiem tra loi ich cua du lieu mo phong.",
+  "note": "Thêm 200 ảnh mô phỏng để xem AP50 trên ảnh thật có tăng không.",
   "real": 1,
   "synth": {
     "count": 200
