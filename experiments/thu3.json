@@ -1,0 +1,14 @@
+{
+  "note": "Them lat ngang xac suat 0.5 vao thu2 de do rieng tac dong cua augmentation don gian.",
+  "real": 1,
+  "synth": {
+    "count": 100
+  },
+  "augment": {
+    "fliplr": 0.5
+  },
+  "offline": {},
+  "iterations": 400,
+  "imgsz": 480,
+  "freeze": 10
+}

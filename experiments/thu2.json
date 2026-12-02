@@ -1,0 +1,12 @@
+{
+  "note": "Giam synthetic tu 200 xuong 100, giu nguyen cac muc khac de do tac dong cua ti le tron.",
+  "real": 1,
+  "synth": {
+    "count": 100
+  },
+  "augment": {},
+  "offline": {},
+  "iterations": 400,
+  "imgsz": 480,
+  "freeze": 10
+}

@@ -1,0 +1,12 @@
+{
+  "note": "Them 200 anh synthetic vao 30 anh that de kiem tra loi ich cua du lieu mo phong.",
+  "real": 1,
+  "synth": {
+    "count": 200
+  },
+  "augment": {},
+  "offline": {},
+  "iterations": 400,
+  "imgsz": 480,
+  "freeze": 10
+}
