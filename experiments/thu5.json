@@ -1,0 +1,13 @@
+{
+  "note": "Kiem tra loc thu cong co cai thien AP50 that so voi thu2 hay khong; giu 100 synthetic va cac tham so train.",
+  "real": 1,
+  "synth": {
+    "count": 100,
+    "exclude": "experiments/synth_exclude.txt"
+  },
+  "augment": {},
+  "offline": {},
+  "iterations": 400,
+  "imgsz": 480,
+  "freeze": 10
+}
